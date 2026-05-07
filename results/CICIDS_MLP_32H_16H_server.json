@@ -1,0 +1,85 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "test_f1_mean": 0.971,
+  "test_f1_std": 0.0051,
+  "test_auc_mean": 0.9953,
+  "test_auc_std": 0.0014,
+  "per_seed": [
+    {
+      "model": "MLP_32H_16H",
+      "dataset": "CICIDS-2017",
+      "training": "server Adam float32",
+      "params": 1089,
+      "best_val_f1": 0.9712,
+      "best_ep": 197,
+      "total_s": 37.2,
+      "test_f1": 0.9668,
+      "test_roc_auc": 0.9949,
+      "seed": 42
+    },
+    {
+      "model": "MLP_32H_16H",
+      "dataset": "CICIDS-2017",
+      "training": "server Adam float32",
+      "params": 1089,
+      "best_val_f1": 0.9791,
+      "best_ep": 498,
+      "total_s": 79.9,
+      "test_f1": 0.9787,
+      "test_roc_auc": 0.9974,
+      "seed": 43
+    },
+    {
+      "model": "MLP_32H_16H",
+      "dataset": "CICIDS-2017",
+      "training": "server Adam float32",
+      "params": 1089,
+      "best_val_f1": 0.9693,
+      "best_ep": 234,
+      "total_s": 41.6,
+      "test_f1": 0.9644,
+      "test_roc_auc": 0.9935,
+      "seed": 44
+    },
+    {
+      "model": "MLP_32H_16H",
+      "dataset": "CICIDS-2017",
+      "training": "server Adam float32",
+      "params": 1089,
+      "best_val_f1": 0.9789,
+      "best_ep": 257,
+      "total_s": 49.0,
+      "test_f1": 0.9712,
+      "test_roc_auc": 0.9962,
+      "seed": 45
+    },
+    {
+      "model": "MLP_32H_16H",
+      "dataset": "CICIDS-2017",
+      "training": "server Adam float32",
+      "params": 1089,
+      "best_val_f1": 0.9861,
+      "best_ep": 336,
+      "total_s": 60.9,
+      "test_f1": 0.9738,
+      "test_roc_auc": 0.9943,
+      "seed": 46
+    }
+  ],
+  "model": "MLP_32H_16H",
+  "dataset": "CICIDS-2017",
+  "training": "server Adam float32",
+  "params": 1089,
+  "best_val_f1": 0.9712,
+  "best_ep": 197,
+  "total_s": 37.2,
+  "test_f1": 0.9668,
+  "test_roc_auc": 0.9949,
+  "seed": 42
+}

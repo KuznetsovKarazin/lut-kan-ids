@@ -1,0 +1,50 @@
+{
+  "model": "LUT-KAN-ondevice-sim",
+  "architecture": "[16, 8, 1]",
+  "K": 4,
+  "L": 8,
+  "n_params": 4368,
+  "optimizer": "SGD",
+  "lr": 2.0,
+  "fp16_grad": true,
+  "train_time_s": 1280.1,
+  "best_val_f1": 0.9894,
+  "val": {
+    "accuracy": 0.9837,
+    "f1": 0.9894,
+    "roc_auc": 0.9883
+  },
+  "test": {
+    "accuracy": 0.9829,
+    "f1": 0.9889,
+    "roc_auc": 0.9878
+  },
+  "vs_server_f1_delta": -0.0002,
+  "hyperparams": {
+    "K": 4,
+    "L": 8,
+    "hidden": 8,
+    "epochs": 500,
+    "lr": 2.0,
+    "batch_size": 256,
+    "patience": 50
+  },
+  "feature_names": [
+    "src_port",
+    "dst_port",
+    "duration",
+    "src_bytes",
+    "dst_bytes",
+    "src_pkts",
+    "src_ip_bytes",
+    "dst_pkts",
+    "dst_ip_bytes",
+    "dns_qtype",
+    "dns_rcode",
+    "conn_state_REJ",
+    "ssl_version_-",
+    "dns_RD_F",
+    "dns_RA_T",
+    "dns_rejected_T"
+  ]
+}

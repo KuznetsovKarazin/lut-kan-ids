@@ -1,0 +1,45 @@
+{
+  "model": "MLP",
+  "architecture": "[16\u21928\u21928\u21921]",
+  "n_params": 217,
+  "size_kb_float32": 0.848,
+  "sram_inference_bytes_float32": 964,
+  "sram_inference_bytes_int8_estimate": 313,
+  "train_time_s": 177.4,
+  "best_val_f1": 0.9481,
+  "val": {
+    "accuracy": 0.9185,
+    "f1": 0.9481,
+    "roc_auc": 0.8948
+  },
+  "test": {
+    "accuracy": 0.9189,
+    "f1": 0.9484,
+    "roc_auc": 0.8944
+  },
+  "hyperparams": {
+    "hidden": 8,
+    "epochs": 500,
+    "lr": 0.001,
+    "batch_size": 256,
+    "patience": 50
+  },
+  "feature_names": [
+    "src_port",
+    "dst_port",
+    "duration",
+    "src_bytes",
+    "dst_bytes",
+    "src_pkts",
+    "src_ip_bytes",
+    "dst_pkts",
+    "dst_ip_bytes",
+    "dns_qtype",
+    "dns_rcode",
+    "conn_state_REJ",
+    "ssl_version_-",
+    "dns_RD_F",
+    "dns_RA_T",
+    "dns_rejected_T"
+  ]
+}

@@ -1,0 +1,817 @@
+{
+  "model": "LUT_KAN_OPT_K4_L8",
+  "board": "ESP32-C3-SuperMini",
+  "f1": 0.9891,
+  "roc_auc": 0.988,
+  "flash_kb": 6.97,
+  "sram_model_bytes": 5504,
+  "free_heap_b": 305720,
+  "n_samples": 100,
+  "hw_accuracy": 1.0,
+  "lat_mean_us": 999.1,
+  "lat_std_us": 10.6,
+  "lat_min_us": 983,
+  "lat_max_us": 1049,
+  "rows": [
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 993,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 998,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 988,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 989,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 992,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 996,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1049,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 991,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 989,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 983,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 988,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 993,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 990,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 990,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 993,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 993,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 995,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 993,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 989,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 989,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 990,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 990,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 993,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 988,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 990,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 993,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 988,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1019,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 989,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 989,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 990,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 992,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 983,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 992,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 989,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 992,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 989,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 991,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 991,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 989,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 993,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 989,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 989,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 989,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 989,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 989,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 992,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 989,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1041,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 989,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 988,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 993,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "ATTACK",
+      "pred": 1,
+      "logit": 3.4649,
+      "latency_us": 1006,
+      "sram_free": 305720,
+      "correct": 1
+    },
+    {
+      "label": "NORMAL",
+      "pred": 0,
+      "logit": -1.5159,
+      "latency_us": 989,
+      "sram_free": 305720,
+      "correct": 1
+    }
+  ]
+}

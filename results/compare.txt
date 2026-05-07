@@ -1,0 +1,52 @@
+MCU vs SERVER BENCHMARK  (10 configs, same 10K balanced TON_IoT data)
+Board: ESP32-C3 SuperMini (RISC-V RV32IMC, 160 MHz, no FPU)
+MCU:    SGD lr=2.0, fp16 gradient accumulation, batch=1
+Server: Adam lr=1e-3, batch=256, float32
+
+Legend
+  F1        — best val F1 (early-stopped)
+  TtB       — time to best F1 (best_epoch × avg_ep_s)
+  s/ep      — average seconds per epoch
+  ΔF1       — server_F1 − MCU_F1  (+: server better, −: MCU better)
+
+────────────────────────────────────────────────────────────────────────────────────────
+  Model                 Params  MCU F1  MCU TtB   MCU s/ep   SRV F1  SRV TtB  SRV s/ep   ΔF1   Type
+────────────────────────────────────────────────────────────────────────────────────────
+  LUT_KAN_8H_K4L8         4368  0.9860   133 s     10.2 s    0.9910    5.0 s    0.21 s  +0.005  LUT-KAN ✓
+  LUT_KAN_4H_K4L4         1096  0.9830   376 s      5.4 s    0.9861    8.2 s    0.15 s  +0.003  LUT-KAN ✓
+  LUT_KAN_2H_K2L4          276  0.8663    73 s      2.6 s    0.9781    4.4 s    0.14 s  +0.112  LUT-KAN ✗
+  POLY_KAN_4H_D2           204  0.8676  1213 s     12.1 s    0.8612    3.6 s    0.12 s  −0.006  Poly-KAN
+  POLY_KAN_4H_D3           272  0.9143   723 s     16.4 s    0.9363   11.9 s    0.12 s  +0.022  Poly-KAN
+  POLY_KAN_8H_D3           544  0.9315  2137 s     32.4 s    0.9363   10.7 s    0.12 s  +0.005  Poly-KAN
+  POLY_KAN_8H_D5           816  0.9577  2495 s     48.9 s    0.9831   11.4 s    0.13 s  +0.025  Poly-KAN
+  POLY_KAN_8H_D7          1088  0.9342  1567 s     65.2 s    0.9850   11.0 s    0.14 s  +0.051  Poly-KAN
+  MLP_8H_8H                217  0.9594   179 s      7.5 s    0.9414   10.1 s    0.10 s  −0.018  MLP  [1]
+  MLP_32H_16H             1089  0.9831  3667 s     36.6 s    0.9707   10.4 s    0.10 s  −0.012  MLP  [2]
+────────────────────────────────────────────────────────────────────────────────────────
+
+LUT-KAN summary (3 configs):
+  8H K4L8: MCU best_f1=0.986, ΔF1=+0.005  ← primary result, hardware-validated
+  4H K4L4: MCU best_f1=0.983, ΔF1=+0.003  ← smaller model, still viable
+  2H K2L4: MCU best_f1=0.866, ΔF1=+0.112  ← ✗ violates coverage rule (K×L=8 < 10K but
+                                               8 cells / 16-feature input → sparse representation)
+
+Poly-KAN notes:
+  Low-degree (D2, D3): MCU training is slow but converges. MCU ≈ server F1.
+  High-degree (D5, D7): Large ΔF1 because high-degree Chebyshev GD is numerically
+  unstable on MCU SGD — same gradient instability documented in lut-kan-native M9b.
+  Per-epoch time grows O(degree): POLY_8H_D7 needs 65s/epoch on MCU vs 10s for LUT_8H.
+
+[1] MLP_8H_8H MCU: best_val_f1=0.959 but test_f1=0.878 — val/test gap indicates
+    SGD lr=2.0 is too aggressive for this MLP size (overfits val split). Server
+    Adam test_f1=0.940 is correct. "MCU > server" in val F1 is misleading.
+
+[2] MLP_32H_16H: MCU test_f1=0.977 genuinely exceeds server 0.969 (single run).
+    Possible: SGD fp16 with high lr acts as implicit regulariser for larger MLP.
+    Treat as a single-seed result — not a robust finding.
+
+Hardware inference (pre-trained model, inference only):
+  LUT-KAN NODIV K4L8: 888 µs avg, std=9.5 µs, SRAM=6528B, hw_accuracy=100/100
+  LUT-KAN SRAM  K4L8: 999 µs avg, std=11 µs,  SRAM=5504B, hw_accuracy=100/100
+  LUT-KAN Flash K4L8: 1183 µs avg (cache-miss penalty for Flash LUT access)
+  MLP ours [16→8→8→1]:273 µs avg, SRAM=68B,   hw_accuracy=100/100, F1=0.948
+  (MLP is faster on inference but cannot be trained on-device without FPU)

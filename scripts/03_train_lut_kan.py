@@ -1,0 +1,259 @@
+"""
+03_train_lut_kan.py — Server-side LUT-KAN training on TON_IoT binary IDS.
+
+Architecture: [n_features -> H -> 1]
+Uses float32, Adam optimizer, BCE loss.
+After training: exports model weights as C header for MCU deployment.
+
+Usage:
+    python scripts/03_train_lut_kan.py
+    python scripts/03_train_lut_kan.py --K 4 --L 8 --hidden 8 --epochs 500
+"""
+from __future__ import annotations
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+from torch.utils.data import DataLoader, TensorDataset
+from sklearn.metrics import f1_score, roc_auc_score, accuracy_score
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from src.lut_kan import LUTKANStack
+from src.lut_kan.training_utils import ema_update_norms, freeze_norms, trainable_params
+
+DATA_DIR    = ROOT / "data" / "processed"
+RESULTS_DIR = ROOT / "results"
+HW_DIR      = ROOT / "hardware" / "ids_esp32_lut_kan"
+
+
+# ── Training loop (Adam, float32, BCE) ───────────────────────────────────────
+
+def train_adam(
+    model: LUTKANStack,
+    X_train: np.ndarray, y_train: np.ndarray,
+    X_val: np.ndarray,   y_val: np.ndarray,
+    epochs: int, lr: float, batch_size: int, patience: int,
+    ema_alpha: float = 0.05,
+) -> dict:
+    Xt = torch.tensor(X_train, dtype=torch.float32)
+    yt = torch.tensor(y_train, dtype=torch.float32)
+    ds = TensorDataset(Xt, yt)
+    dl = DataLoader(ds, batch_size=batch_size, shuffle=True)
+    Xv = torch.tensor(X_val, dtype=torch.float32)
+
+    # Freeze norms: prevent gradient collapse (EMA tracks activation drift)
+    freeze_norms(model)
+    opt = torch.optim.Adam(trainable_params(model), lr=lr)
+
+    best_f1, best_state, no_improve = -1.0, None, 0
+    t0 = time.perf_counter()
+
+    for epoch in range(1, epochs + 1):
+        model.train()
+        epoch_loss = 0.0
+        for xb, yb in dl:
+            ema_update_norms(model, xb, alpha=ema_alpha)
+            opt.zero_grad()
+            logits = model(xb).squeeze(-1)
+            loss   = F.binary_cross_entropy_with_logits(logits, yb)
+            loss.backward()
+            opt.step()
+            epoch_loss += loss.item() * len(xb)
+        epoch_loss /= len(Xt)
+
+        model.eval()
+        with torch.no_grad():
+            logits_v = model(Xv).squeeze(-1).numpy()
+        preds_v = (1.0 / (1.0 + np.exp(-logits_v)) >= 0.5).astype(int)
+        val_f1  = float(f1_score(y_val, preds_v, zero_division=0))
+
+        if val_f1 > best_f1:
+            best_f1    = val_f1
+            best_state = {k: v.clone() for k, v in model.state_dict().items()}
+            no_improve = 0
+        else:
+            no_improve += 1
+            if patience > 0 and no_improve >= patience:
+                print(f"  [early stop] epoch {epoch}, best val_f1={best_f1:.4f}")
+                break
+
+        if epoch % 50 == 0 or epoch == 1:
+            print(f"  epoch {epoch:4d} | loss={epoch_loss:.4f} | val_f1={val_f1:.4f}")
+
+    model.load_state_dict(best_state)
+    return {"best_val_f1": best_f1, "train_time_s": time.perf_counter() - t0}
+
+
+# ── Evaluation ────────────────────────────────────────────────────────────────
+
+@torch.no_grad()
+def evaluate(model: LUTKANStack, X: np.ndarray, y: np.ndarray) -> dict:
+    model.eval()
+    logits = model(torch.tensor(X, dtype=torch.float32)).squeeze(-1).numpy()
+    probs  = 1.0 / (1.0 + np.exp(-logits))
+    preds  = (probs >= 0.5).astype(int)
+    return {
+        "accuracy": float(accuracy_score(y, preds)),
+        "f1":       float(f1_score(y, preds, zero_division=0)),
+        "roc_auc":  float(roc_auc_score(y, probs)),
+    }
+
+
+# ── MCU footprint estimate ────────────────────────────────────────────────────
+
+def estimate_mcu_footprint(dims: list, K: int, L: int) -> dict:
+    n_edges = sum(dims[i] * dims[i+1] for i in range(len(dims)-1))
+    n_hidden = sum(dims[1:-1])
+    lut_bytes   = n_edges * K * L           # uint8 LUT values
+    knot_bytes  = n_edges * (K + 1) * 4    # float32 knot boundaries
+    norm_bytes  = n_hidden * 8             # shift + log_scale (float32)
+    flash_total = lut_bytes + knot_bytes + norm_bytes
+    sram_infer  = max(dims) * 4 * 2        # two activation buffers
+    cycles      = n_edges * 31 + n_hidden * 10
+    lat_us      = cycles / 160.0           # at 160 MHz (ESP32-C3)
+    return {
+        "n_edges": n_edges,
+        "lut_bytes": lut_bytes, "knot_bytes": knot_bytes, "norm_bytes": norm_bytes,
+        "total_flash_bytes": flash_total,
+        "total_flash_kb": round(flash_total / 1024, 2),
+        "sram_inference_bytes": sram_infer,
+        "cycles_per_inference": cycles,
+        "latency_us_estimate_160mhz": round(lat_us, 1),
+    }
+
+
+# ── C header export ───────────────────────────────────────────────────────────
+
+def export_c_header(model: LUTKANStack, K: int, L: int, out_path: Path) -> None:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    dims = model.dims
+    lines = [
+        "/* lut_kan_model.h — auto-generated by 03_train_lut_kan.py */",
+        "#pragma once",
+        "#include <stdint.h>",
+        f"#define LUT_KAN_K {K}",
+        f"#define LUT_KAN_L {L}",
+        f"static const int LUT_KAN_DIMS[] = {{{', '.join(map(str, dims))}}};",
+        f"#define LUT_KAN_N_LAYERS {len(dims) - 1}",
+        "",
+    ]
+    for bi, block in enumerate(model.blocks):
+        lut_np = block.lut.detach().cpu().numpy()  # (d_in, d_out, K, L)
+        d_in, d_out = lut_np.shape[:2]
+        for i in range(d_in):
+            for j in range(d_out):
+                vals  = lut_np[i, j]
+                vmin, vmax = float(vals.min()), float(vals.max())
+                rng   = vmax - vmin if vmax > vmin else 1.0
+                q     = np.clip(np.round((vals - vmin) / rng * 255), 0, 255).astype(np.uint8)
+                lines += [
+                    f"static const uint8_t lut_b{bi}_i{i}_j{j}[{K*L}] = {{{', '.join(map(str, q.flatten()))}}};",
+                    f"static const float   lut_b{bi}_i{i}_j{j}_scale  = {rng/255:.8f}f;",
+                    f"static const float   lut_b{bi}_i{i}_j{j}_offset = {vmin:.8f}f;",
+                ]
+        # knots: computed from domain [x_min, x_max] divided into K segments
+        x_min_b = block.x_min
+        x_max_b = block.x_max
+        knot_vals = [x_min_b + k * (x_max_b - x_min_b) / K for k in range(K + 1)]
+        s = ", ".join(f"{v:.8f}f" for v in knot_vals)
+        lines.append(f"/* block {bi}: domain [{x_min_b:.4f}, {x_max_b:.4f}] */")
+        lines.append(f"static const float knots_b{bi}[{K+1}] = {{{s}}};")
+        lines.append("")
+    for ni, norm in enumerate(model.norms):
+        sh = norm.shift.detach().cpu().numpy()
+        sc = np.exp(norm.log_scale.detach().cpu().numpy())
+        lines += [
+            f"static const float norm{ni}_shift[{len(sh)}] = {{{', '.join(f'{v:.8f}f' for v in sh)}}};",
+            f"static const float norm{ni}_scale[{len(sc)}] = {{{', '.join(f'{v:.8f}f' for v in sc)}}};",
+        ]
+    out_path.write_text("\n".join(lines) + "\n")
+    print(f"[03] Exported C header → {out_path}")
+
+
+# ── Main ──────────────────────────────────────────────────────────────────────
+
+def main(K: int, L: int, hidden: int, epochs: int, lr: float,
+         batch_size: int, patience: int) -> None:
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    X_train = np.load(DATA_DIR / "X_train.npy")
+    X_val   = np.load(DATA_DIR / "X_val.npy")
+    X_test  = np.load(DATA_DIR / "X_test.npy")
+    y_train = np.load(DATA_DIR / "y_train.npy")
+    y_val   = np.load(DATA_DIR / "y_val.npy")
+    y_test  = np.load(DATA_DIR / "y_test.npy")
+
+    with open(DATA_DIR / "metadata.json") as f:
+        meta = json.load(f)
+
+    n_features = X_train.shape[1]
+    dims = [n_features, hidden, 1]
+
+    print(f"\n[03] LUT-KAN server-side | K={K} L={L} dims={dims}")
+    print(f"     coverage: K×L={K*L} vs n_train={X_train.shape[0]} → {'OK' if K*L < X_train.shape[0] else 'VIOLATED'}")
+
+    model = LUTKANStack(dims=dims, K=K, L=L, smooth_norms=True)
+    model.cheby_init(scale=1.5, noise=0.05)
+    model.calibrate(torch.tensor(X_train, dtype=torch.float32))
+
+    n_params = sum(p.numel() for p in model.parameters())
+    print(f"     params={n_params}")
+
+    print(f"\n[03] Training Adam, float32 ({epochs} ep max, patience={patience})...")
+    info = train_adam(model, X_train, y_train, X_val, y_val,
+                      epochs=epochs, lr=lr, batch_size=batch_size,
+                      patience=patience)
+
+    test_m = evaluate(model, X_test, y_test)
+    val_m  = evaluate(model, X_val,  y_val)
+    fp     = estimate_mcu_footprint(dims, K, L)
+
+    result = {
+        "model": "LUT-KAN-server",
+        "architecture": str(dims),
+        "K": K, "L": L, "n_params": n_params,
+        "mcu_footprint": fp,
+        "train_time_s": round(info["train_time_s"], 1),
+        "best_val_f1": round(info["best_val_f1"], 4),
+        "val":  {k: round(v, 4) for k, v in val_m.items()},
+        "test": {k: round(v, 4) for k, v in test_m.items()},
+        "hyperparams": {"K": K, "L": L, "hidden": hidden, "epochs": epochs,
+                        "lr": lr, "batch_size": batch_size, "patience": patience},
+        "feature_names": meta["feature_names"],
+    }
+    out = RESULTS_DIR / "lut_kan_server.json"
+    out.write_text(json.dumps(result, indent=2))
+
+    export_c_header(model, K, L, HW_DIR / "lut_kan_model.h")
+
+    print(f"\n[03] ── Results ──────────────────────────────")
+    print(f"     Test F1:      {test_m['f1']:.4f}")
+    print(f"     Test Acc:     {test_m['accuracy']:.4f}")
+    print(f"     Test ROC-AUC: {test_m['roc_auc']:.4f}")
+    print(f"     Flash:        {fp['total_flash_kb']:.2f} KB")
+    print(f"     SRAM infer:   {fp['sram_inference_bytes']} B")
+    print(f"     Latency est.: {fp['latency_us_estimate_160mhz']:.1f} µs")
+    print(f"     Train time:   {info['train_time_s']:.1f}s")
+    print(f"\n[03] Saved → {out}")
+    print(f"[03] Done. Run next: python scripts/04_simulate_ondevice.py")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--K",          type=int,   default=4)
+    parser.add_argument("--L",          type=int,   default=8)
+    parser.add_argument("--hidden",     type=int,   default=8)
+    parser.add_argument("--epochs",     type=int,   default=500)
+    parser.add_argument("--lr",         type=float, default=5e-3)
+    parser.add_argument("--batch_size", type=int,   default=256)
+    parser.add_argument("--patience",   type=int,   default=50)
+    args = parser.parse_args()
+    main(args.K, args.L, args.hidden, args.epochs, args.lr,
+         args.batch_size, args.patience)

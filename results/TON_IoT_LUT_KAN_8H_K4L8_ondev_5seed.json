@@ -1,0 +1,79 @@
+{
+  "model": "LUT_KAN_8H_K4L8",
+  "dataset": "TON_IoT",
+  "training": "on-device SGD fp16 lr=2.0",
+  "best_val_f1": 0.9565,
+  "best_ep": 5,
+  "total_s": 746.3,
+  "test_f1": 0.949,
+  "test_roc_auc": 0.9804,
+  "seed": 42,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "test_f1_mean": 0.9568,
+  "test_f1_std": 0.0055,
+  "test_auc_mean": 0.9899,
+  "test_auc_std": 0.0048,
+  "per_seed": [
+    {
+      "model": "LUT_KAN_8H_K4L8",
+      "dataset": "TON_IoT",
+      "training": "on-device SGD fp16 lr=2.0",
+      "best_val_f1": 0.9565,
+      "best_ep": 5,
+      "total_s": 746.3,
+      "test_f1": 0.949,
+      "test_roc_auc": 0.9804,
+      "seed": 42
+    },
+    {
+      "model": "LUT_KAN_8H_K4L8",
+      "dataset": "TON_IoT",
+      "training": "on-device SGD fp16 lr=2.0",
+      "best_val_f1": 0.9683,
+      "best_ep": 56,
+      "total_s": 1458.8,
+      "test_f1": 0.958,
+      "test_roc_auc": 0.9913,
+      "seed": 43
+    },
+    {
+      "model": "LUT_KAN_8H_K4L8",
+      "dataset": "TON_IoT",
+      "training": "on-device SGD fp16 lr=2.0",
+      "best_val_f1": 0.9557,
+      "best_ep": 37,
+      "total_s": 1140.8,
+      "test_f1": 0.9519,
+      "test_roc_auc": 0.9914,
+      "seed": 44
+    },
+    {
+      "model": "LUT_KAN_8H_K4L8",
+      "dataset": "TON_IoT",
+      "training": "on-device SGD fp16 lr=2.0",
+      "best_val_f1": 0.9686,
+      "best_ep": 97,
+      "total_s": 1494.2,
+      "test_f1": 0.9621,
+      "test_roc_auc": 0.9931,
+      "seed": 45
+    },
+    {
+      "model": "LUT_KAN_8H_K4L8",
+      "dataset": "TON_IoT",
+      "training": "on-device SGD fp16 lr=2.0",
+      "best_val_f1": 0.9772,
+      "best_ep": 55,
+      "total_s": 1151.3,
+      "test_f1": 0.963,
+      "test_roc_auc": 0.9933,
+      "seed": 46
+    }
+  ]
+}

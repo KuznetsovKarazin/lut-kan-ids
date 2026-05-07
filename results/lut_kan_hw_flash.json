@@ -1,0 +1,17 @@
+{
+  "model": "LUT_KAN_Flash_K4_L8",
+  "board": "ESP32-C3-SuperMini",
+  "f1": 0.9891,
+  "roc_auc": 0.9880,
+  "flash_kb": 6.97,
+  "sram_activation_bytes": 128,
+  "n_features": 16,
+  "n_samples": 60,
+  "hw_accuracy": 1.0,
+  "lat_mean_us": 1183.0,
+  "lat_std_us": 5.2,
+  "lat_min_us": 1169,
+  "lat_max_us": 1230,
+  "source": "manual read from Serial Monitor 2026-05-05",
+  "note": "LUT arrays in Flash — cache-miss penalty on random uint8 access"
+}

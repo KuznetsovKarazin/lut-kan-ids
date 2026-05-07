@@ -1,0 +1,20 @@
+{
+  "top_abs_corr_with_label": {
+    "Bwd Packet Length Std": 0.7119657229889048,
+    "Bwd Packet Length Mean": 0.702406334396749,
+    "Idle Min": 0.5339197769607705,
+    "Flow Duration": 0.3408340186868902,
+    "Idle Std": 0.15014381753014724,
+    "Init_Win_bytes_backward": 0.08010803382561187,
+    "Init_Win_bytes_forward": 0.06678673609752776,
+    "Fwd Packet Length Mean": 0.06377798361250808,
+    "Bwd Packets/s": 0.05574328122463363,
+    "Active Min": 0.0470571399495163,
+    "Flow IAT Min": 0.022492767521725618,
+    "Flow Bytes/s": 0.022128959877640138,
+    "Active Std": 0.019091027166420558,
+    "Fwd IAT Min": 0.018228451531860507,
+    "Total Length of Bwd Packets": 0.0019184866962868074,
+    "Fwd Header Length": 0.00047168830404903844
+  }
+}

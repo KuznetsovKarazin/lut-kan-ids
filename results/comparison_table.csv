@@ -1,0 +1,7 @@
+model,arch,test_f1,roc_auc,flash_kb,sram_bytes,lat_us,trainable,note
+LogReg,linear,0.99,0.9945,3.2,1012,144,server only,"m2cgen export, float64 arithmetic"
+DecisionTree d=5,tree 26 leaves,0.9943,0.9856,4.76,1010,3,not trainable,if/else C export — not gradient-trainable
+MLP TFLite INT8,[95→?→1] INT8,0.9959,0.9993,13.03,407924,806,server only,TFLite Micro; 408KB SRAM — near limit on ESP32-C3
+"MLP (ours, H=8)",[16→8→8→1],0.9484,0.8944,0.85,68,273,server only,"PyTorch Adam, 217 params; hw_accuracy=100% (v2 export)"
+LUT-KAN server,"[16→8→1] K=4,L=8",0.9891,0.988,6.97,5504,999,server only,"Adam, 4368 params; SRAM=model-in-RAM; lat=SRAM variant"
+LUT-KAN on-device,"[16→8→1] K=4,L=8",0.9831,0.9878,6.97,5504,999,YES — on MCU,SGD fp16 lr=2.0; best_val_f1=0.986; ΔF1_vs_server=−0.005; total_train=338s

@@ -1,0 +1,57 @@
+{
+  "model": "LUT-KAN-server",
+  "architecture": "[16, 8, 1]",
+  "K": 4,
+  "L": 8,
+  "n_params": 4368,
+  "mcu_footprint": {
+    "n_edges": 136,
+    "lut_bytes": 4352,
+    "knot_bytes": 2720,
+    "norm_bytes": 64,
+    "total_flash_bytes": 7136,
+    "total_flash_kb": 6.97,
+    "sram_inference_bytes": 128,
+    "cycles_per_inference": 4296,
+    "latency_us_estimate_160mhz": 26.9
+  },
+  "train_time_s": 367.6,
+  "best_val_f1": 0.9895,
+  "val": {
+    "accuracy": 0.9838,
+    "f1": 0.9895,
+    "roc_auc": 0.9883
+  },
+  "test": {
+    "accuracy": 0.9832,
+    "f1": 0.9891,
+    "roc_auc": 0.988
+  },
+  "hyperparams": {
+    "K": 4,
+    "L": 8,
+    "hidden": 8,
+    "epochs": 500,
+    "lr": 0.005,
+    "batch_size": 256,
+    "patience": 50
+  },
+  "feature_names": [
+    "src_port",
+    "dst_port",
+    "duration",
+    "src_bytes",
+    "dst_bytes",
+    "src_pkts",
+    "src_ip_bytes",
+    "dst_pkts",
+    "dst_ip_bytes",
+    "dns_qtype",
+    "dns_rcode",
+    "conn_state_REJ",
+    "ssl_version_-",
+    "dns_RD_F",
+    "dns_RA_T",
+    "dns_rejected_T"
+  ]
+}

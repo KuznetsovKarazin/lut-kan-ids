@@ -1,0 +1,32 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+
+# Dataset (large, download separately)
+data/train_test_network.csv
+data/GeneratedLabelledFlows.zip
+data/processed/
+data/*.zip
+
+# Hardware build artifacts — only source goes in git
+hardware/**/.pio/
+hardware/**/libdeps/
+hardware/**/.sconsign*
+hardware/**/*.o
+hardware/**/*.d
+hardware/**/*.a
+hardware/**/*.elf
+hardware/**/*.bin
+hardware/**/*.map
+
+# Model checkpoint
+results/**/*.pt
+results/**/*.npy
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
